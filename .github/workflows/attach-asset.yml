@@ -1,0 +1,36 @@
+name: Attach APK to release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the staged APK from the temporary branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          URL=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents?ref=apk-temp" \
+            | jq -r '.[] | select(.name | endswith(".apk")) | .download_url' | head -n 1)
+          echo "source: $URL"
+          curl -fsSL -o wanas.apk "$URL"
+          ls -l wanas.apk
+          echo "0a8032364af03fb4b8dab905aafa1e578993a97ce101e25332ffa9a548349fa2  wanas.apk" | sha256sum -c -
+
+      - name: Upload as the release asset wanas.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload v1.0.0 wanas.apk --clobber --repo "${GITHUB_REPOSITORY}"
+
+      - name: Verify the public download URL
+        run: |
+          set -uo pipefail
+          curl -sIL "https://github.com/lil-v7med/wanas-releases/releases/latest/download/wanas.apk" | grep -iE '^HTTP/|^content-length|^location' | head -10
