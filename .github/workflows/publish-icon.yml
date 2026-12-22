@@ -1,0 +1,44 @@
+name: Publish icon
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  icon:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy the staged icon to main as icon.png
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SRC_URL=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents?ref=add-icon" \
+            | jq -r '.[] | select(.name | endswith(".png")) | .url' | head -n 1)
+          echo "source: $SRC_URL"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "${SRC_URL}?ref=add-icon" -o /tmp/meta.json
+          jq -r '.content' /tmp/meta.json | tr -d '\n' > /tmp/content.b64
+          echo "base64 length: $(wc -c < /tmp/content.b64)"
+          jq -n --rawfile c /tmp/content.b64 '{message: "Add app icon", content: $c, branch: "main"}' > /tmp/put.json
+          curl -fsSL -X PUT -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            --data-binary @/tmp/put.json \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/icon.png" \
+            | jq -r '"committed: " + .content.path + " sha=" + .content.sha'
+
+      - name: Delete the temporary branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          curl -s -o /dev/null -w 'delete branch http=%{http_code}\n' -X DELETE \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/git/refs/heads/add-icon"
+
+      - name: Verify the published icon
+        run: |
+          set -uo pipefail
+          curl -sIL "https://raw.githubusercontent.com/lil-v7med/wanas-releases/main/icon.png" | grep -iE '^HTTP/|^content-length' | head -6
