@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ونس — القرآن والأذكار والصلاة</title>
+<meta name="description" content="ونس: رفيقك الهادئ للعبادة اليومية. مصحف كامل أوفلاين، تفسير وتلاوات، أذكار، مواقيت صلاة وقبلة. مجاني بالكامل، بدون إعلانات وبدون تتبع.">
+<meta property="og:title" content="ونس — القرآن والأذكار والصلاة">
+<meta property="og:description" content="رفيقك الهادئ للعبادة اليومية — مجاني بالكامل، بدون إعلانات، وبدون تتبع أو إنشاء حساب.">
+<meta property="og:image" content="icon.png">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1628;
+    --navy-2:#122440;
+    --gold:#D4AF37;
+    --gold-2:#E8C96A;
+    --text:#EDEFF4;
+    --muted:#A9B4C7;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;
+    color:var(--text);
+    background:var(--navy);
+    background-image:
+      radial-gradient(1100px 520px at 50% -10%, rgba(212,175,55,.14), transparent 65%),
+      radial-gradient(800px 400px at 85% 105%, rgba(232,201,106,.07), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 55%, var(--navy) 100%);
+    background-attachment:fixed;
+    line-height:1.9;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  a{color:var(--gold-2)}
+
+  /* Hero */
+  .hero{text-align:center;padding:56px 0 40px}
+  .hero img.icon{
+    width:120px;height:120px;border-radius:28px;
+    border:1px solid rgba(212,175,55,.45);
+    box-shadow:0 18px 40px rgba(0,0,0,.45);
+    background:#0B1628;
+  }
+  .hero h1{
+    font-family:"Amiri","Cairo",serif;
+    font-size:clamp(28px,6vw,44px);
+    margin:22px 0 10px;
+    color:#fff;
+    letter-spacing:0;
+  }
+  .hero h1 .gold{color:var(--gold-2)}
+  .hero p.lead{
+    font-size:clamp(15px,2.4vw,18px);
+    color:var(--muted);
+    max-width:640px;margin:0 auto 28px;
+  }
+  .btn{
+    display:inline-block;
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    color:#1A1400;
+    font-weight:700;
+    font-size:18px;
+    padding:16px 42px;
+    border-radius:14px;
+    text-decoration:none;
+    box-shadow:0 12px 28px rgba(212,175,55,.28);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(212,175,55,.38)}
+  .btn:active{transform:translateY(0)}
+  .meta{
+    margin-top:14px;font-size:14px;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;
+  }
+  .meta span{white-space:nowrap}
+  .play{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:22px;
+    padding:8px 18px;border-radius:999px;
+    border:1px solid rgba(212,175,55,.4);
+    background:rgba(18,36,64,.65);
+    color:var(--gold-2);font-size:14px;font-weight:600;
+  }
+  .play svg{width:16px;height:16px;fill:currentColor}
+
+  /* Sections */
+  section{padding:44px 0}
+  h2{
+    font-size:clamp(21px,4vw,27px);
+    text-align:center;margin:0 0 6px;color:#fff;
+  }
+  .sub{text-align:center;color:var(--muted);font-size:15px;margin:0 0 30px}
+  .rule{
+    width:70px;height:2px;margin:0 auto 28px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+
+  .cards{
+    display:grid;gap:16px;
+    grid-template-columns:repeat(auto-fit,minmax(255px,1fr));
+  }
+  .card{
+    background:linear-gradient(180deg,rgba(18,36,64,.95),rgba(11,22,40,.95));
+    border:1px solid rgba(212,175,55,.22);
+    border-radius:18px;
+    padding:22px 20px;
+  }
+  .card h3{
+    margin:0 0 8px;font-size:17px;color:var(--gold-2);
+    display:flex;align-items:center;gap:10px;
+  }
+  .card h3 svg{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.85}
+
+  /* Steps */
+  .steps{display:grid;gap:14px;max-width:720px;margin:0 auto}
+  .step{
+    display:flex;gap:14px;align-items:flex-start;
+    background:rgba(18,36,64,.6);
+    border:1px solid rgba(212,175,55,.18);
+    border-radius:14px;padding:16px 18px;
+  }
+  .num{
+    flex:0 0 30px;height:30px;width:30px;border-radius:50%;
+    background:rgba(212,175,55,.16);
+    border:1px solid rgba(212,175,55,.5);
+    color:var(--gold-2);font-weight:700;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step p{margin:0;font-size:15px;color:var(--text)}
+  .step p small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:rgba(212,175,55,.12);
+    color:var(--gold-2);
+    padding:2px 7px;border-radius:6px;font-size:13px;
+    direction:ltr;display:inline-block;
+  }
+
+  footer{
+    border-top:1px solid rgba(212,175,55,.18);
+    margin-top:34px;padding:30px 0 44px;
+    text-align:center;color:var(--muted);font-size:13.5px;
+  }
+  footer a{text-decoration:none;border-bottom:1px solid rgba(212,175,55,.4)}
+  footer .tech{
+    margin-top:16px;font-size:12px;color:#7C8798;line-height:2;
+    word-break:break-word;
+  }
+  footer .tech code{font-size:11px;padding:1px 5px}
+  @media (max-width:480px){
+    .hero{padding:38px 0 30px}
+    .hero img.icon{width:96px;height:96px;border-radius:22px}
+    .btn{display:block;padding:15px 20px;font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <img class="icon" src="icon.png" alt="أيقونة تطبيق ونس" width="120" height="120">
+  <h1>ونس <span class="gold">—</span> القرآن والأذكار والصلاة</h1>
+  <p class="lead">رفيقك الهادئ للعبادة اليومية — مجاني بالكامل، بدون إعلانات، وبدون تتبع أو إنشاء حساب.</p>
+
+  <a class="btn" href="https://github.com/lil-v7med/wanas-releases/releases/latest/download/wanas.apk" rel="noopener">تحميل التطبيق (APK)</a>
+
+  <div class="meta">
+    <span>الإصدار 1.0</span>
+    <span>الحجم 6.31 ميجابايت</span>
+    <span>يتطلب Android 7.0 أو أحدث</span>
+  </div>
+
+  <div class="play">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.4c-.4.2-.6.6-.6 1.1v17c0 .5.2.9.6 1.1l9.1-9.6-9.1-9.6zm10.4 8.3 2.9-3-8.9-5c-.3-.2-.7-.2-1-.1l7 8.1zm0 2.6-7 8.1c.3.1.7.1 1-.1l8.9-5-2.9-3zm4.2-1.3 2.6-1.5c.8-.4.8-1.6 0-2l-2.6-1.5-3.1 3.3 3.1 3.2z"/></svg>
+    قريباً على Google Play
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>كل ما تحتاجه لعبادتك اليومية</h2>
+    <p class="sub">مصحف كامل يعمل بدون إنترنت، وتذكير هادئ بالأذكار والصلاة</p>
+    <div class="rule"></div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg>
+          المصحف كامل أوفلاين
+        </h3>
+        <p>114 سورة و6236 آية في 604 صفحات، بالرسم العثماني من Tanzil.net وبخط أميري قرآن — بدون أي اتصال بالإنترنت.</p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3V7l-4 3H4z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></svg>
+          التفسير الميسر والتلاوات
+        </h3>
+        <p>التفسير الميسر مع التلاوات آية بآية، وتحميل اختياري للتلاوات، وتشغيل في الخلفية بدون ما تسيب القراءة.</p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M7 8.5c0-2 2.2-3.5 5-3.5s5 1.5 5 3.5-2.2 3-5 3-5 1-5 3 2.2 3.5 5 3.5 5-1.5 5-3.5"/></svg>
+          الأذكار والأدعية
+        </h3>
+        <p>حصن المسلم كامل بعدّاد لكل ذكر، وتنبيهات هادئة تذكّرك بأذكار الصباح والمساء وأذكار بعد الصلاة.</p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          مواقيت الصلاة والقبلة
+        </h3>
+        <p>مواقيت الصلاة حسب موقعك، والأذان، واتجاه القبلة، وويدجت على الشاشة الرئيسية يعرض الصلاة القادمة.</p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/><path d="M8.5 13h7"/><path d="M8.5 16.5h5"/></svg>
+          الأحاديث
+        </h3>
+        <p>الأربعون النووية مع التخريج والبحث داخل المتون، وبطاقات مشاركة أنيقة تنشرها بسهولة.</p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          التسميع والخصوصية
+        </h3>
+        <p>تسميع محلي داخل التطبيق، ونسخ احتياطي بصيغة JSON تقدر تستعيد منه حفظك. فحص التجويد بالذكاء الاصطناعي هيتفعّل مع الإطلاق على Google Play.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>التثبيت في 3 خطوات</h2>
+    <p class="sub">التطبيق بيتحمّل مباشرة، ومش محتاج حساب ولا متجر</p>
+    <div class="rule"></div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <p>حمّل ملف <code>wanas.apk</code> وافتحه من الإشعار أو من مجلد التنزيلات.
+          <small>لو الموبايل سألك، اسمح لـ«تثبيت تطبيقات غير معروفة» للمتصفح اللي حمّلت منه.</small>
+        </p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <p>لو ظهرت رسالة Play Protect، اضغط <strong>More details</strong> ثم <strong>Install anyway</strong>.
+          <small>دي رسالة عادية لأي تطبيق مش منشور على المتجر بعد.</small>
+        </p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <p>لو عندك النسخة التجريبية القديمة، اعمل نسخة JSON احتياطية من الإعدادات وامسحها الأول.
+          <small>عشان تحفظ تسميعك وأذكارك قبل التحديث.</small>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a href="https://wanas-privacy.surge.sh/" rel="noopener">سياسة الخصوصية</a></div>
+    <div style="margin-top:8px">ونس مجاني بالكامل، بدون إعلانات وبدون تتبع.</div>
+    <div class="tech">
+      حزمة التطبيق <code>com.wanas.quran</code> · بصمة التوقيع SHA-256:<br>
+      <code>C5:C2:A1:9B:43:C2:DA:55:2F:73:0F:0B:FA:1D:EF:2B:83:15:C1:E5:CF:C6:F7:23:B7:12:88:65:CF:E4:5F:FA</code>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
